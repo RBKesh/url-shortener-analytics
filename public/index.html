@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🔗 Shorty</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#" id="nav-dashboard">Dashboard</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Dashboard</h1>
+                <div class="user-profile">RBKesh</div>
+            </header>
+
+            <!-- Shorten URL Form Section -->
+            <section class="shorten-section card">
+                <h2>Create New Link</h2>
+                <form id="shorten-form">
+                    <div class="input-group">
+                        <input type="url" id="url-input" placeholder="https://very-long-url.com" required>
+                        <button type="submit" class="btn primary">Shorten</button>
+                    </div>
+                    <div class="advanced-options">
+                        <input type="text" id="alias-input" placeholder="Custom alias (optional)">
+                        <input type="date" id="expiry-input" title="Expiry Date (optional)">
+                    </div>
+                </form>
+                <div id="shorten-result" class="hidden">
+                    <p>Your short link: <a href="#" id="result-link" target="_blank"></a></p>
+                </div>
+            </section>
+
+            <!-- Links Table Section -->
+            <section class="links-section card">
+                <h2>Your Links</h2>
+                <div class="table-container">
+                    <table id="links-table">
+                        <thead>
+                            <tr>
+                                <th>Short URL</th>
+                                <th>Original URL</th>
+                                <th>Clicks</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="links-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analytics-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Analytics for: /code</h2>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <h3>Total Clicks</h3>
+                    <p id="total-clicks" class="stat-number">0</p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <canvas id="browserChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="osChart"></canvas>
+                </div>
+            </div>
+
+            <div class="recent-clicks">
+                <h3>Recent Clicks</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Browser</th>
+                            <th>OS</th>
+                            <th>Referrer</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-clicks-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

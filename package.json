@@ -1,0 +1,15 @@
+{
+  "name": "url-shortener-analytics",
+  "version": "1.0.0",
+  "description": "A full-stack URL shortener with click analytics.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "nanoid": "^3.3.7"
+  }
+}
